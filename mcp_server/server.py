@@ -85,12 +85,15 @@ async def sap_read_only_query(entity_set: str, filter_expr: str = "") -> dict:
 
 @mcp.tool()
 async def search_web(query: str) -> dict:
-    """Search the live internet and fetch pages for up-to-date information
-    (e.g. SAP Help Portal, SAP Community, general docs) that isn't in the
-    indexed local repo or the bundled Clean ABAP/Clean Core guidance. Only
-    available if GROQ_API_KEY is configured; returns a 'not configured'
-    message otherwise. This is the one tool that leaves your local repo and
-    reaches the open internet - always say so when you cite it. Read-only."""
+    """Search the live internet and fetch pages - the default tool for general
+    SAP questions (modules, transactions, product behavior, best practices,
+    news, official docs). Bias the query toward SAP's own domains (e.g. add
+    'site:help.sap.com' or 'site:community.sap.com' or just include 'SAP')
+    when the question is about official docs or terminology. Only available
+    if GROQ_API_KEY is configured; returns a 'not configured' message
+    otherwise. This tool reaches the open internet, unlike the repo/guideline
+    tools - always say so when you cite it, and prefer official SAP domains
+    over third-party sources when both are available. Read-only."""
     result = await anyio.to_thread.run_sync(web_search.search_web, query)
     audit_log.record(
         "search_web",

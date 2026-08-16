@@ -7,23 +7,32 @@
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <header>
-    <div class="header-row">
-      <div>
-        <h1>SAP Connector</h1>
-        <p class="subtitle">Read-only SAP code &amp; guideline assistant &middot; MCP + Together AI</p>
+  <div class="app">
+    <aside id="sidebar">
+      <div class="sidebar-top">
+        <button id="new-chat" type="button">+ New chat</button>
       </div>
-      <button id="clear-chat" type="button" title="Clear this saved conversation">Clear chat</button>
+      <nav id="conversation-list"></nav>
+    </aside>
+
+    <div class="main">
+      <header>
+        <button id="sidebar-toggle" type="button" title="Toggle sidebar">&#9776;</button>
+        <div>
+          <h1 id="conversation-title">SAP Connector</h1>
+          <p class="subtitle">General SAP knowledge assistant &middot; read-only &middot; MCP + Together AI</p>
+        </div>
+      </header>
+
+      <main id="chat-window"></main>
+
+      <form id="chat-form">
+        <input id="chat-input" type="text" autocomplete="off"
+          placeholder="Ask any SAP question, or about the indexed repo / Clean ABAP guidance..." />
+        <button type="submit">Send</button>
+      </form>
     </div>
-  </header>
-
-  <main id="chat-window"></main>
-
-  <form id="chat-form">
-    <input id="chat-input" type="text" autocomplete="off"
-      placeholder="Ask about the indexed SAP repo or Clean ABAP / Clean Core guidance..." />
-    <button type="submit">Send</button>
-  </form>
+  </div>
 
   <script src="/static/markdown.js"></script>
   <script src="/static/trace.js"></script>
