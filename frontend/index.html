@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAP Connector</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>SAP Connector</h1>
+        <p class="subtitle">Read-only SAP code &amp; guideline assistant &middot; MCP + Together AI</p>
+      </div>
+      <button id="clear-chat" type="button" title="Clear this saved conversation">Clear chat</button>
+    </div>
+  </header>
+
+  <main id="chat-window"></main>
+
+  <form id="chat-form">
+    <input id="chat-input" type="text" autocomplete="off"
+      placeholder="Ask about the indexed SAP repo or Clean ABAP / Clean Core guidance..." />
+    <button type="submit">Send</button>
+  </form>
+
+  <script src="/static/markdown.js"></script>
+  <script src="/static/trace.js"></script>
+  <script src="/static/chat.js"></script>
+</body>
+</html>

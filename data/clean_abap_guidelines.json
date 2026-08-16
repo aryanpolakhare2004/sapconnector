@@ -1,0 +1,127 @@
+{
+  "source_note": "Rules condensed and paraphrased from SAP's public 'Clean ABAP' styleguide (github.com/SAP/styleguides, Apache-2.0 license) and SAP's publicly described Clean Core principles. This is a summary for guidance, not a verbatim reproduction - consult the source repo for full detail.",
+  "clean_core": {
+    "topic": "clean_core",
+    "title": "Clean Core principles",
+    "source": "SAP Clean Core methodology (public SAP guidance)",
+    "rules": [
+      "Avoid modifications to SAP standard objects; never change standard code/tables directly.",
+      "Prefer in-app extensibility (key-user tools, custom fields/logic via released extension points) for small extensions.",
+      "Prefer side-by-side extensibility on SAP BTP for larger custom applications, keeping the ABAP core untouched.",
+      "Only build on SAP-released, stable APIs and CDS views (check release contracts) - never access SAP standard tables directly.",
+      "Build custom developments with RAP (RESTful ABAP Programming Model) rather than classic dynpro/BAPI-only approaches where possible.",
+      "Keep custom code inventory lean: regularly assess and retire unused custom objects (custom code / Clean Core assessments).",
+      "Design custom extensions to be upgrade-stable so S/4HANA release upgrades don't break them."
+    ]
+  },
+  "topics": {
+    "naming": {
+      "title": "Names",
+      "rules": [
+        "Use descriptive names that convey meaning, not data types.",
+        "Use plural for collections (e.g. `countries`, not `country`).",
+        "Use snake_case consistently.",
+        "Avoid abbreviations; if needed, use the same abbreviation consistently across the codebase.",
+        "Use nouns for classes, verbs for methods.",
+        "Avoid noise words like 'data', 'info', 'object'.",
+        "Avoid Hungarian notation / type-encoding prefixes."
+      ]
+    },
+    "language": {
+      "title": "Language constructs",
+      "rules": [
+        "Prefer object orientation to procedural programming.",
+        "Prefer functional to procedural language constructs.",
+        "Avoid obsolete language elements.",
+        "Consider performance, but profile before optimizing rather than guessing."
+      ]
+    },
+    "variables_and_constants": {
+      "title": "Variables and constants",
+      "rules": [
+        "Use constants instead of magic numbers, with descriptive names based on meaning.",
+        "Prefer inline declarations (`DATA(x) = ...`) to up-front declarations.",
+        "Don't use a variable outside the statement block where it was declared."
+      ]
+    },
+    "internal_tables": {
+      "title": "Internal tables",
+      "rules": [
+        "Use HASHED tables for large, stable, frequently-read datasets.",
+        "Use SORTED tables for large, frequently-read, ordered datasets.",
+        "Use STANDARD tables only for small tables or array-like access.",
+        "Avoid DEFAULT KEY; specify key components explicitly or use EMPTY KEY.",
+        "Prefer INSERT INTO TABLE over APPEND TO.",
+        "Prefer LINE_EXISTS over reading into a dummy variable to check existence.",
+        "Prefer LOOP AT ... WHERE over nested IF statements inside the loop.",
+        "Avoid SELECT * - select only the fields you need."
+      ]
+    },
+    "conditions_and_ifs": {
+      "title": "Conditions and control flow",
+      "rules": [
+        "Make conditions positive where possible; prefer `IS NOT` to `NOT IS`.",
+        "Decompose complex conditions into named parts or dedicated methods.",
+        "No empty IF branches - negate the condition instead.",
+        "Prefer CASE over chained ELSEIF for multiple alternatives.",
+        "Keep nesting depth low."
+      ]
+    },
+    "classes_and_oo": {
+      "title": "Classes and object orientation",
+      "rules": [
+        "Prefer composition to inheritance.",
+        "Mark classes FINAL unless explicitly designed for inheritance.",
+        "Mark members PRIVATE by default; use PROTECTED only to enable subclass override.",
+        "Prefer NEW to CREATE OBJECT.",
+        "Don't mix stateful and stateless programming in the same class."
+      ]
+    },
+    "methods": {
+      "title": "Methods",
+      "rules": [
+        "Do one thing, do it well, do it only - keep methods small and single-purpose.",
+        "Aim for fewer than three IMPORTING parameters; split methods instead of adding OPTIONAL parameters.",
+        "Prefer RETURNING to EXPORTING for a single logical result.",
+        "Fail fast; prefer RETURN for early exit.",
+        "Descend one level of abstraction per method."
+      ]
+    },
+    "error_handling": {
+      "title": "Error handling",
+      "rules": [
+        "Prefer exceptions to return codes; never let failures slip through silently.",
+        "Use class-based exceptions with custom superclasses and one exception type per throw site.",
+        "Throw CX_STATIC_CHECK for manageable/expected exceptions, CX_NO_CHECK for usually unrecoverable ones.",
+        "Wrap foreign/external exceptions instead of letting them invade calling code."
+      ]
+    },
+    "comments": {
+      "title": "Comments",
+      "rules": [
+        "Express intent in code (names, structure), not comments.",
+        "Write comments explaining WHY, not WHAT.",
+        "Delete commented-out code instead of leaving it in place.",
+        "Use `\"` for comments, not `*`; put comments before the statement they relate to."
+      ]
+    },
+    "formatting": {
+      "title": "Formatting",
+      "rules": [
+        "Be consistent; run the ABAP Formatter (pretty printer) before activation.",
+        "One statement per line.",
+        "Use single blank lines to separate logical sections; avoid multiple consecutive blank lines."
+      ]
+    },
+    "testing": {
+      "title": "Testing",
+      "rules": [
+        "Write testable code; enable dependency injection so collaborators can be mocked.",
+        "Test public APIs, not private internals.",
+        "Use given-when-then structure in test methods, with exactly one call under test in the 'when' step.",
+        "Use few, focused assertions per test; assert quality/content, not just quantity.",
+        "Don't add production-only features solely to make testing easier."
+      ]
+    }
+  }
+}
